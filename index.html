@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>나의 작은 투두리스트</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: 지브리 감성 (감자꽃, 나눔손글씨 펜) -->
+    <link href="https://fonts.googleapis.com/css2?family=Gamja+Flower&family=Nanum+Pen+Script&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ghibli: {
+                            bg: '#E6F3F5',
+                            card: '#FFF9E6',
+                            primary: '#5D8233',
+                            secondary: '#E89F71',
+                            accent: '#F9D923',
+                            text: '#4A4A4A',
+                            sky: '#A0C4FF',
+                            red: '#FF6B6B',
+                        }
+                    },
+                    fontFamily: {
+                        ghibli: ['"Gamja Flower"', 'cursive'],
+                        hand: ['"Nanum Pen Script"', 'cursive'],
+                    },
+                    backgroundImage: {
+                        'paper-texture': "url('https://www.transparenttextures.com/patterns/cream-paper.png')",
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'wiggle': 'wiggle 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        wiggle: {
+                            '0%, 100%': { transform: 'rotate(-3deg)' },
+                            '50%': { transform: 'rotate(3deg)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #E6F3F5;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.6) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(93, 130, 51, 0.1) 0%, transparent 30%);
+            overflow-x: hidden;
+            /* 캐릭터가 화면 밖으로 나가는 것 방지 */
+        }
+
+        .ghibli-card {
+            background-color: #FFF9E6;
+            background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+            box-shadow:
+                0 10px 15px -3px rgba(0, 0, 0, 0.1),
+                0 4px 6px -2px rgba(0, 0, 0, 0.05),
+                inset 0 0 20px rgba(232, 159, 113, 0.1);
+            z-index: 10;
+        }
+
+        /* 스크롤바 커스텀 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #C4D7A0;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #A0C070;
+        }
+    </style>
+</head>
+
+<body class="font-ghibli text-ghibli-text min-h-screen flex items-center justify-center p-4 relative">
+
+    <!-- 토토로와 친구들 장식 -->
+    <div class="fixed bottom-0 right-10 z-0 opacity-90 hidden lg:block animate-float">
+        <!-- 토토로 이미지 (외부 링크 사용) -->
+        <img src="https://upload.wikimedia.org/wikipedia/en/0/02/My_Neighbor_Totoro_-_Tonari_no_Totoro_%281988%29.png"
+            alt="Totoro" class="w-64 drop-shadow-xl"
+            style="mask-image: linear-gradient(to bottom, black 80%, transparent 100%);">
+    </div>
+    <div class="fixed top-20 left-10 z-0 opacity-80 hidden xl:block animate-wiggle">
+        <!-- 고양이 버스 혹은 작은 토토로 -->
+        <img src="https://i.pinimg.com/originals/90/a6/50/90a65019d084b6c33c2df23743e49392.png" alt="Small Totoro"
+            class="w-24 drop-shadow-md">
+    </div>
+
+    <div
+        class="ghibli-card w-full max-w-3xl rounded-3xl p-6 md:p-10 relative overflow-hidden transition-all duration-300">
+        <!-- 장식 요소 -->
+        <div class="absolute -top-6 -left-6 w-24 h-24 bg-ghibli-sky rounded-full opacity-20 blur-xl"></div>
+        <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-ghibli-secondary rounded-full opacity-10 blur-xl"></div>
+
+        <header class="text-center mb-8 relative z-10">
+            <h1 class="text-4xl md:text-5xl font-bold text-ghibli-primary mb-2 flex items-center justify-center gap-3">
+                <i class="fas fa-leaf text-ghibli-secondary"></i>
+                <span class="tracking-widest">오늘의 여행</span>
+            </h1>
+            <p class="text-xl text-gray-500 font-hand">토토로와 함께 소중한 하루를 기록해요 🌿</p>
+        </header>
+
+        <section
+            class="flex flex-col md:flex-row gap-4 mb-8 bg-white/50 p-4 rounded-2xl border border-ghibli-primary/20 backdrop-blur-sm relative z-10 shadow-sm">
+            <input type="text" id="todo-input"
+                class="flex-grow p-3 rounded-xl border border-dashed border-ghibli-primary/50 focus:outline-none focus:border-ghibli-primary focus:ring-2 focus:ring-ghibli-primary/20 bg-white/80 font-hand text-2xl placeholder-gray-400 transition-all"
+                placeholder="새로운 이야기를 적어볼까요?">
+            <input type="date" id="todo-date"
+                class="p-3 rounded-xl border border-dashed border-ghibli-primary/50 focus:outline-none focus:border-ghibli-primary bg-white/80 font-ghibli text-lg text-gray-600">
+            <button id="add-btn"
+                class="px-6 py-3 bg-ghibli-primary hover:bg-[#4A6B28] text-white rounded-xl font-bold transition-transform transform hover:-translate-y-1 hover:shadow-lg flex items-center justify-center gap-2">
+                <span>기록</span> <i class="fas fa-feather-alt"></i>
+            </button>
+        </section>
+
+        <section class="mb-6 flex justify-center gap-6 relative z-10">
+            <button id="list-view-btn"
+                class="active-view-btn text-2xl text-gray-400 hover:text-ghibli-primary transition-colors font-bold border-b-2 border-transparent pb-1">목록에서
+                보기</button>
+            <button id="calendar-view-btn"
+                class="text-2xl text-gray-400 hover:text-ghibli-secondary transition-colors font-bold border-b-2 border-transparent pb-1">달력에서
+                보기</button>
+        </section>
+
+        <main id="main-content" class="relative z-10 min-h-[400px]">
+            <!-- 리스트 뷰 -->
+            <div id="list-view" class="view-section active w-full">
+                <ul id="todo-list" class="space-y-4">
+                    <!-- 할 일 목록이 여기에 추가됨 -->
+                </ul>
+                <div id="empty-message" class="hidden text-center py-20 text-gray-400 font-hand text-3xl">
+                    <p>아직 기록된 이야기가 없어요...</p>
+                    <i class="fas fa-wind mt-4 text-4xl opacity-50"></i>
+                </div>
+            </div>
+
+            <!-- 달력 뷰 -->
+            <div id="calendar-view" class="view-section hidden w-full animate-fade-in-up">
+                <div class="flex justify-between items-center mb-6 px-4">
+                    <button id="prev-month"
+                        class="w-10 h-10 rounded-full bg-white hover:bg-ghibli-primary hover:text-white transition-all shadow-sm flex items-center justify-center text-ghibli-text font-bold text-lg">&lt;</button>
+                    <h2 id="current-month-year" class="text-3xl font-bold text-ghibli-primary"></h2>
+                    <button id="next-month"
+                        class="w-10 h-10 rounded-full bg-white hover:bg-ghibli-primary hover:text-white transition-all shadow-sm flex items-center justify-center text-ghibli-text font-bold text-lg">&gt;</button>
+                </div>
+                <!-- 요일 헤더 -->
+                <div
+                    class="grid grid-cols-7 text-center mb-2 font-bold text-lg border-b-2 border-dashed border-ghibli-primary/30 pb-2">
+                    <div class="text-ghibli-red">일</div>
+                    <div>월</div>
+                    <div>화</div>
+                    <div>수</div>
+                    <div>목</div>
+                    <div>금</div>
+                    <div class="text-blue-400">토</div>
+                </div>
+                <!-- 달력 그리드 -->
+                <div id="calendar-grid" class="grid grid-cols-7 gap-2">
+                    <!-- 날짜 채워짐 -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 수정 모달 -->
+    <div id="edit-modal"
+        class="hidden fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex justify-center items-center p-4">
+        <div class="bg-[#FFF9E6] p-8 rounded-3xl w-full max-w-md shadow-2xl relative border-4 border-white/50">
+            <div class="absolute -top-4 -right-4 text-4xl text-ghibli-accent rotate-12">
+                <i class="fas fa-sun"></i>
+            </div>
+            <h2 class="text-3xl font-bold text-ghibli-primary mb-6 flex items-center gap-2">
+                <i class="fas fa-pencil-alt"></i> 이야기 수정하기
+            </h2>
+            <input type="text" id="edit-input"
+                class="w-full mb-4 p-3 rounded-xl border border-dashed border-ghibli-primary/50 focus:outline-none focus:border-ghibli-primary bg-white/80 font-hand text-2xl">
+            <input type="date" id="edit-date"
+                class="w-full mb-6 p-3 rounded-xl border border-dashed border-ghibli-primary/50 focus:outline-none focus:border-ghibli-primary bg-white/80 font-ghibli text-lg">
+            <div class="flex justify-end gap-3">
+                <button id="cancel-edit-btn"
+                    class="px-5 py-2 rounded-xl bg-gray-200 hover:bg-gray-300 text-gray-600 font-bold transition-colors">취소</button>
+                <button id="save-edit-btn"
+                    class="px-5 py-2 rounded-xl bg-ghibli-primary hover:bg-[#4A6B28] text-white font-bold transition-colors shadow-md">저장하기</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

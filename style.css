@@ -1,0 +1,224 @@
+/* Tailwind CSS와 함께 사용하는 커스텀 스타일 */
+
+/* 뷰 전환 로직을 위한 유틸리티 클래스 */
+.hidden {
+    display: none !important;
+}
+
+/* 달력 날짜 스타일 (Tailwind로만 처리하기 복잡한 부분) */
+.calendar-day {
+    background-color: rgba(255, 255, 255, 0.6);
+    border: 1px dashed rgba(93, 130, 51, 0.2);
+    border-radius: 12px;
+    min-height: 100px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: all 0.3s ease;
+}
+
+.calendar-day:hover {
+    background-color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    border-color: #5D8233;
+}
+
+.calendar-day.today {
+    background-color: #FFFDE7;
+    border: 2px solid #F9D923;
+}
+
+.calendar-day.sunday .day-number,
+.calendar-day.holiday .day-number {
+    color: #FF6B6B;
+    font-size: 1.4rem;
+    /* 크기 키움 */
+    font-weight: 800;
+    /* 더 굵게 */
+}
+
+.calendar-day.saturday .day-number {
+    color: #4D96FF;
+    font-size: 1.2rem;
+}
+
+.day-number {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #666;
+    margin-bottom: 2px;
+}
+
+.holiday-name {
+    font-size: 0.85rem;
+    /* 글자 크기 조금 키움 */
+    color: #FF6B6B;
+    font-weight: bold;
+    margin-top: -4px;
+    margin-bottom: 4px;
+    font-family: 'Nanum Pen Script', cursive;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* 달력 내 할 일 아이템 */
+.day-task {
+    font-size: 0.9rem;
+    padding: 2px 6px;
+    border-radius: 6px;
+    cursor: pointer;
+    background-color: #E89F71;
+    color: white;
+    font-family: 'Nanum Pen Script', cursive;
+    font-weight: normal;
+    font-size: 1.1rem;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    transition: transform 0.2s;
+}
+
+.day-task:hover {
+    transform: scale(1.05);
+}
+
+.day-task.completed {
+    background-color: #D1D5DB;
+    text-decoration: line-through;
+    opacity: 0.8;
+}
+
+/* 리스트 뷰 아이템 스타일 */
+.todo-item {
+    background-color: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(93, 130, 51, 0.1);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+    padding: 15px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.3s ease;
+}
+
+.todo-item:hover {
+    background-color: white;
+    transform: translateX(5px);
+    border-color: #5D8233;
+    box-shadow: 0 4px 10px rgba(93, 130, 51, 0.1);
+}
+
+.todo-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex: 1;
+}
+
+.todo-date {
+    font-family: 'Gamja Flower', cursive;
+    font-size: 1rem;
+    color: #888;
+    background: #F3F4F6;
+    padding: 4px 8px;
+    border-radius: 8px;
+}
+
+.todo-text {
+    font-family: 'Nanum Pen Script', cursive;
+    font-size: 1.5rem;
+    /* 손글씨 폰트는 좀 작아보여서 키움 */
+    color: #4A4A4A;
+    line-height: 1.2;
+}
+
+.todo-item.completed .todo-text {
+    text-decoration: line-through;
+    color: #AAA;
+}
+
+.btn-check,
+.btn-edit,
+.btn-delete {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-check {
+    background-color: #E6F4EA;
+    color: #5D8233;
+}
+
+.btn-check:hover {
+    background-color: #C3E6CB;
+}
+
+.btn-edit {
+    background-color: #FEF3C7;
+    color: #D97706;
+}
+
+.btn-edit:hover {
+    background-color: #FDE68A;
+}
+
+.btn-delete {
+    background-color: #FEE2E2;
+    color: #EF4444;
+}
+
+.btn-delete:hover {
+    background-color: #FECACA;
+}
+
+/* 뷰 토글 버튼 활성화 상태 (스크립트 제어용) */
+.active-view-btn {
+    color: #5D8233 !important;
+    /* 지브리 프라이머리 컬러 (초록) */
+    border-color: #E89F71 !important;
+    /* 지브리 세컨더리 컬러 (오렌지) */
+}
+
+/* 달력 버튼 활성화 상태에 대한 민트색 오버라이드 (이전 요청사항 유지 여부 판단: 지브리 테마에 맞게 조정이 낫지만 사용자가 원할 수 있으므로, 지브리 느낌의 옅은 옥색으로 조정) */
+/* #calendar-view-btn.active {
+    color: #1dd1a1; 
+    border-color: #1dd1a1;
+} */
+/* 위 코드는 디자인 통일성을 해치므로 주석 처리하거나, 지브리 팔레트 내의 'sky'나 커스텀 민트를 사용 제안. 
+   여기서는 테일윈드 클래스 제어를 위해 script.js 수정을 통해 CSS 클래스를 조작하는 것이 좋음.
+   하지만 기존 script.js가 id를 타겟팅하여 클래스를 넣고 빼므로, 아래의 스타일로 덮어씌움.
+*/
+
+#calendar-view-btn.active {
+    color: #5D8233;
+    /* 숲속 초록으로 통일 */
+    border-bottom-color: #E89F71;
+}
+
+/* 애니메이션 */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 20px, 0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.5s ease-out forwards;
+}
